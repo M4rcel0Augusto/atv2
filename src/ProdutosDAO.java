@@ -9,6 +9,7 @@
  */
 
 import java.sql.PreparedStatement;
+import java.sql.SQLException;
 import java.sql.Connection;
 import javax.swing.JOptionPane;
 import java.sql.ResultSet;
@@ -24,11 +25,25 @@ public class ProdutosDAO {
     
     public void cadastrarProduto (ProdutosDTO produto){
         
+        try{
+        conn = new conectaDAO().connectDB();
+        prep = conn.prepareStatement("insert into produtos (nome, valor, status) values(?,?,?)" );
+        prep.setString(1, produto.getNome());
+        prep.setInt(2, produto.getValor());
+        prep.setString(3, produto.getStatus());
+        prep.executeUpdate();
+        prep.close();
+        JOptionPane.showMessageDialog(null, "Produto cadastrato com sucesso");
+        }catch(SQLException ex){
+        System.out.println("Erro: "+ex.getMessage()); 
+        JOptionPane.showMessageDialog(null, "Erro ao cadastrar o produto.");
+        }catch(Exception ex){
+        System.out.println("Erro: "+ex.getMessage()); }
+        JOptionPane.showMessageDialog(null, "Erro ao cadastrar o produto.");
+            }
         
-        //conn = new conectaDAO().connectDB();
         
-        
-    }
+    
     
     public ArrayList<ProdutosDTO> listarProdutos(){
         
