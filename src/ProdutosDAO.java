@@ -48,7 +48,7 @@ public class ProdutosDAO {
     public void venderProduto(ProdutosDTO produto){
         try{
         conn = new conectaDAO().connectDB();
-        prep = conn.prepareStatement("update uc11 set status = 'Vendido' where id =?");
+        prep = conn.prepareStatement("update produtos set status = 'Vendido' where id =?");
         prep.setInt(1, produto.getId());
         prep.executeUpdate();
         prep.close();
